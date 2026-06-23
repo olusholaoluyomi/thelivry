@@ -1,0 +1,71 @@
+mutation Login($loginInput: LoginInput!) {
+  login(loginInput: $loginInput) {
+    roles
+    accessToken
+    refreshToken
+  }
+}
+
+mutation GoogleAuth($googleAuthInput: GoogleAuthInput!) {
+  googleAuth(googleAuthInput: $googleAuthInput) {
+    roles
+    accessToken
+    refreshToken
+  }
+}
+
+mutation RefreshTokens {
+  refreshTokens {
+    roles
+    accessToken
+    refreshToken
+  }
+}
+
+mutation Register($registerInput: RegisterInput!) {
+  register(registerInput: $registerInput) {
+    id
+  }
+}
+
+mutation SendOtp($sendOtpInput: SendOtpInput!) {
+  sendOtp(sendOtpInput: $sendOtpInput) {
+    id
+  }
+}
+
+mutation VerifyOtp($verifyOtpInput: VerifyOtpInput!) {
+  verifyOtp(verifyOtpInput: $verifyOtpInput) {
+    id
+  }
+}
+
+mutation ForgotPassword($email: String!) {
+  forgotPassword(email: $email) {
+    id
+  }
+}
+
+mutation ResetPassword($resetPasswordInput: ResetPasswordInput!) {
+  resetPassword(resetPasswordInput: $resetPasswordInput) {
+    id
+  }
+}
+
+mutation DeleteAccount {
+  deletedAccount
+}
+
+mutation ChangePassword($newPassword: String!, $oldPassword: String!) {
+  changePassword(newPassword: $newPassword, oldPassword: $oldPassword)
+}
+
+mutation CreatePassword($password: String!) {
+  createPassword(password: $password)
+}
+
+mutation UpdateMe($updateUserInput: UpdateUserInput!) {
+  updateMe(updateUserInput: $updateUserInput) {
+    id
+  }
+}

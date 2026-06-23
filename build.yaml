@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      graphql_codegen:
+        options:
+          clients:
+            - graphql_flutter
+          assetsPath: "lib/graphql/**"
+          outputDirectory: "/lib/generated"
+          # Avoid adding __typename at subscription root (keeps it for nested selections)
+          addTypenameExcludedPaths:
+            - subscription

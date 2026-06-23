@@ -1,0 +1,33 @@
+mutation CreateDelivery($createDeliveryInput: CreateDeliveryInput!) {
+  createDelivery(createDeliveryInput: $createDeliveryInput) {
+    id
+    deliveryId
+  }
+}
+
+mutation UpdateDelivery($updateDeliveryInput: UpdateDeliveryInput!) {
+  updateDelivery(updateDeliveryInput: $updateDeliveryInput) {
+    id
+  }
+}
+
+mutation CancelDelivery($deliveryId: String!) {
+  cancelDelivery(deliveryId: $deliveryId) {
+    id
+  }
+}
+
+mutation GeneratePaymentDetails($deliveryId: String!) {
+  generatePaymentDetails(deliveryId: $deliveryId) {
+    id
+    accounts {
+      accountName
+      accountNumber
+      bankName
+      externalReference
+      status
+      createdAt
+      expiresAt
+    }
+  }
+}

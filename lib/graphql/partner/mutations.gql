@@ -1,0 +1,7 @@
+mutation UpdatePartnerDetail(
+  $updatePartnerDetailInput: UpdatePartnerDetailInput!
+) {
+  updatePartnerDetail(updatePartnerDetailInput: $updatePartnerDetailInput) {
+    id
+  }
+}

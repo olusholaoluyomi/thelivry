@@ -1,0 +1,718 @@
+"""
+Indicates exactly one field must be supplied and this field must not be `null`.
+"""
+directive @oneOf on INPUT_OBJECT
+
+"""Exposes a URL that specifies the behavior of this scalar."""
+directive @specifiedBy(
+  """The URL that specifies the behavior of this scalar."""
+  url: String!
+) on SCALAR
+
+type Account {
+  accountName: String!
+  accountNumber: String!
+  bankName: String!
+  createdAt: String!
+  expiresAt: String!
+  externalReference: String!
+  status: AccountStatus!
+}
+
+"""account staus"""
+enum AccountStatus {
+  Active
+  Expired
+}
+
+"""Type of user account"""
+enum AccountType {
+  EMAIL
+  GOOGLE
+}
+
+type Attachment {
+  fileUrl: [String!]!
+  type: ChatAttachmentType!
+}
+
+input AttachmentInput {
+  fileUrl: [String!]!
+  type: ChatAttachmentType!
+}
+
+type Availability {
+  day: String!
+  time: [AvailabilityTime!]!
+}
+
+input AvailabilityInput {
+  day: String!
+  time: [AvailabilityTimeInput!]!
+}
+
+"""statsus"""
+enum availabilityStatus {
+  away
+  offline
+  onDelivery
+  online
+}
+
+type AvailabilityTime {
+  from: DateTime!
+  to: DateTime!
+}
+
+input AvailabilityTimeInput {
+  from: String!
+  to: String!
+}
+
+"""bloodGroup"""
+enum BloodGroup {
+  ABnegative
+  ABpositive
+  Anegative
+  Apositive
+  Bnegative
+  Bpositive
+  Onegative
+  Opositive
+}
+
+"""Actions that can be performed on a Chat"""
+enum ChatActions {
+  NewMessage
+  ReadMessage
+}
+
+"""chat attachment type"""
+enum ChatAttachmentType {
+  DOCS
+  IMAGE
+  VIDEO
+}
+
+type ChatDM {
+  createdAt: DateTime!
+  delivery: Delivery
+  id: String!
+  lastMessage: ChatMessage
+  participants: [User!]!
+  type: ChatType!
+  updatedAt: DateTime!
+}
+
+type ChatMessage {
+  attachment: Attachment
+  createdAt: DateTime!
+  dm: ChatDM!
+  id: String!
+  message: String
+  readIds: [String!]
+  reply: ChatMessage
+  sender: User!
+  updatedAt: DateTime!
+}
+
+type ChatSubOutput {
+  action: ChatActions!
+  dm: ChatDM
+  message: ChatMessage
+}
+
+"""chat attachment type"""
+enum ChatType {
+  Delivery
+  Support
+}
+
+input CreateDeliveryInput {
+  dropOff: LocationInput!
+  packages: [PackageInput!]
+  pickUp: LocationInput
+  recipient: RecipientInput
+  status: DeliveryStatus
+  stops: [StopInput!]
+  type: DeliveryType
+}
+
+input CreateKycInput {
+  expiryDate: String!
+  idNumber: String!
+  issueDate: String!
+  photoUrl: [String!]!
+  type: IDType!
+}
+
+input CreateOfferInput {
+  amount: String!
+  delivery: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Delivery {
+  acceptedOffer: Offer
+  accounts: [Account!]
+  createdAt: DateTime!
+  deliveryId: String!
+  dropOff: Location!
+  dropOffTime: DateTime
+  estimatedTime: Float!
+  id: String!
+  packages: [Package!]
+  partner: User
+  partnerRating: Float
+  pickUp: Location
+  pickUpTime: DateTime
+  pin: String
+  recipient: Recipient
+  status: DeliveryStatus!
+  stops: [Stop!]
+  type: DeliveryType!
+  updatedAt: DateTime!
+  user: User!
+  userRating: Float
+}
+
+"""
+Create, Update, Delete, etc. actions that can be performed on a Delivery
+"""
+enum DeliveryActions {
+  CREATE
+  DELETE
+  UPDATE
+}
+
+input DeliveryMessageInput {
+  attachment: AttachmentInput
+  delivery: String
+  message: String
+  reply: String
+}
+
+type DeliveryPaginated {
+  items: [Delivery!]
+  pageInfo: PageInfo
+}
+
+"""delivery status"""
+enum DeliveryStatus {
+  Assigned
+  Cancelled
+  Created
+  Delivered
+  Enroute
+  InTransit
+  PackageConfirmed
+  PackageNotConfirmed
+  PickUp
+  PickedUp
+  ToBeDelivered
+}
+
+type DeliverySubOutput {
+  action: DeliveryActions!
+  delivery: Delivery!
+}
+
+"""delivery type"""
+enum DeliveryType {
+  PackageDelivery
+  ShopAndDeliver
+}
+
+"""Device platform for push notifications"""
+enum DevicePlatform {
+  ANDROID
+  IOS
+  WEB
+}
+
+type DeviceToken {
+  createdAt: DateTime!
+  id: String!
+  platform: DevicePlatform
+  token: String!
+  updatedAt: DateTime!
+  user: User!
+}
+
+input FilterDeliveryInput {
+  inProgress: Boolean
+  status: [DeliveryStatus!]
+  type: [DeliveryType!]
+}
+
+input FilterUserInput {
+  isActive: Boolean
+  query: String
+  role: UserRoles
+}
+
+"""gender"""
+enum Gender {
+  female
+  male
+}
+
+input GoogleAuthInput {
+  idToken: String!
+  type: GoogleAuthType!
+}
+
+"""Google Auth type"""
+enum GoogleAuthType {
+  android
+  ios
+  web
+}
+
+"""identification type"""
+enum IDType {
+  InternationalPassport
+  NIN
+}
+
+type Item {
+  name: String!
+  price: Float
+  quantity: Float!
+  status: StopItemStatus!
+}
+
+input ItemInput {
+  name: String!
+  price: Float
+  quantity: Float!
+  status: StopItemStatus
+}
+
+type KYC {
+  createdAt: DateTime!
+  expiryDate: DateTime!
+  id: String!
+  idNumber: String
+  isVerified: Boolean!
+  issueDate: DateTime!
+  photoUrl: [String!]!
+  type: IDType!
+  updatedAt: DateTime!
+  user: User!
+}
+
+type Location {
+  address: String!
+  coordinates: [Float!]!
+}
+
+input LocationInput {
+  address: String!
+  coordinates: [Float!]!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type LoginOutput {
+  accessToken: String!
+  refreshToken: String!
+  roles: [UserRoles!]!
+}
+
+type Mutation {
+  acceptOfferPartner(id: String!): Offer!
+  acceptOfferUser(id: String!): Offer!
+  cancelDelivery(deliveryId: String!): Delivery!
+
+  """Endpoint for logged in user to change their password"""
+  changePassword(newPassword: String!, oldPassword: String!): String!
+  createDelivery(createDeliveryInput: CreateDeliveryInput!): Delivery!
+  createDm(deliveryId: String!, participantId: String!): ChatDM!
+  createKyc(createKycInput: CreateKycInput!): KYC!
+  createOffer(createOfferInput: CreateOfferInput!): Offer!
+
+  """
+  Endpoint for logged in user to create their password (only for social auth)
+  """
+  createPassword(password: String!): String!
+
+  """Endpoint for logged in user to delete their account"""
+  deletedAccount: String!
+  forgotPassword(email: String!): User!
+  generatePaymentDetails(deliveryId: String!): Delivery!
+  googleAuth(googleAuthInput: GoogleAuthInput!): LoginOutput!
+  login(loginInput: LoginInput!): LoginOutput!
+
+  """read a message"""
+  readChatMessage(messageId: String!): ChatMessage!
+  refreshTokens: LoginOutput!
+  register(registerInput: RegisterInput!): User!
+
+  """Register a device token for push notifications"""
+  registerDeviceToken(input: RegisterTokenInput!): DeviceToken!
+  rejectOfferPartner(id: String!): Offer!
+  rejectOfferUser(id: String!): Offer!
+  resetPassword(resetPasswordInput: ResetPasswordInput!): User!
+
+  """send a message to a dm"""
+  sendDeliveryChatMessage(deliveryMessageInput: DeliveryMessageInput!): ChatMessage!
+
+  """Send a notification to a user or topic (admin only)"""
+  sendNotification(input: SendNotificationInput!): Boolean!
+  sendOtp(sendOtpInput: SendOtpInput!): User!
+
+  """Activate or suspend a user by setting isActive"""
+  setUserActive(isActive: Boolean!, userId: String!): User!
+
+  """Unregister a device token"""
+  unregisterDeviceToken(token: String!): Boolean!
+  updateDelivery(updateDeliveryInput: UpdateDeliveryInput!): Delivery!
+  updateKyc(updateKycInput: UpdateKycInput!): KYC!
+
+  """update current user"""
+  updateMe(updateUserInput: UpdateUserInput!): User!
+  updateOfferPricePartner(id: String!, price: String!): Offer!
+  updateOfferPriceUser(id: String!, price: String!): Offer!
+  updatePartnerDetail(updatePartnerDetailInput: UpdatePartnerDetailInput!): PartnerDetails!
+  verifyOtp(verifyOtpInput: VerifyOtpInput!): User!
+}
+
+type Negotiation {
+  amount: String!
+  role: UserRoles!
+  timestamp: DateTime!
+}
+
+type Offer {
+  amount: String!
+  createdAt: DateTime!
+  delivery: Delivery!
+  id: String!
+  negotiations: [Negotiation!]!
+  offeredAt: DateTime!
+  partner: User!
+  partnerStatus: OfferStatus!
+  updatedAt: DateTime!
+  userStatus: OfferStatus!
+}
+
+"""Create, Update, Delete, etc. actions that can be performed on a Offer"""
+enum OfferActions {
+  CREATE
+  DELETE
+  UPDATE
+}
+
+"""Offer Status"""
+enum OfferStatus {
+  Accepted
+  Pending
+  Rejected
+}
+
+type OfferSubOutput {
+  action: OfferActions!
+  offer: Offer!
+}
+
+type Package {
+  condition: PackageCondition
+  dimension: PackageDimension!
+  estimatedWeight: Float
+  instruction: String
+  name: String!
+  packageUrl: String
+  quantity: Float!
+  recieptUrl: String
+  status: PackageStatus!
+}
+
+"""Package Condition"""
+enum PackageCondition {
+  Fragile
+  Perishable
+}
+
+"""Package Dimension"""
+enum PackageDimension {
+  ExtraLarge
+  Huge
+  Large
+  Medium
+  Small
+}
+
+input PackageInput {
+  condition: PackageCondition
+  dimension: PackageDimension!
+  estimatedWeight: Float
+  instruction: String
+  name: String!
+  packageUrl: String
+  quantity: Float!
+  recieptUrl: String
+  status: PackageStatus
+}
+
+"""package status"""
+enum PackageStatus {
+  Confirmed
+  Pending
+  notMyPackage
+}
+
+type PageInfo {
+  currentPage: Float!
+  itemCount: Float!
+  itemsPerPage: Float!
+  totalItems: Float!
+  totalPages: Float!
+}
+
+type PartnerDetails {
+  availability: [Availability!]
+  availabilityStatus: availabilityStatus!
+  bloodGroup: BloodGroup
+  createdAt: DateTime!
+  emergencyNumber: String
+  id: String!
+  operationAreaLGA: String
+  operationAreaRegion: String
+  operationAreaState: String
+  transportation: Transportation
+  updatedAt: DateTime!
+  user: User!
+}
+
+type Query {
+  getAllDeliveries(filterDeliveryInput: FilterDeliveryInput, limit: Int, page: Int): DeliveryPaginated!
+  getAllOffersByDelivery(deliveryId: String!): [Offer!]!
+  getAllPartnerDeliveries(filterDeliveryInput: FilterDeliveryInput, limit: Int, page: Int): DeliveryPaginated!
+  getAllUserDeliveries(filterDeliveryInput: FilterDeliveryInput, limit: Int, page: Int): DeliveryPaginated!
+  getAllUserKyc: [KYC!]!
+
+  """get all users"""
+  getAllUsers(filterUser: FilterUserInput!, limit: Int, page: Int): UserPaginated!
+  getDelivery(id: String!): Delivery!
+
+  """get current user"""
+  getMe: User!
+  getMessageByDm(dmId: String!): [ChatMessage!]!
+  getPartnerDetails: PartnerDetails!
+  getPartnerOfferByDelivery(deliveryId: String!): Offer!
+
+  """get user by ID!"""
+  getUser(userId: String!): User!
+  getUserDeliveryDms: [ChatDM!]!
+  paymentTest(accountNumber: String!, amount: String!): String!
+}
+
+type Recipient {
+  name: String!
+  phoneNumber: String!
+}
+
+input RecipientInput {
+  name: String!
+  phoneNumber: String!
+}
+
+input RegisterInput {
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+  phoneNumber: String!
+  web: Boolean
+}
+
+input RegisterTokenInput {
+  platform: DevicePlatform
+  token: String!
+  userId: String
+}
+
+input ResetPasswordInput {
+  email: String!
+  otp: String!
+  password: String!
+}
+
+input SendNotificationInput {
+  body: String!
+  data: String
+  title: String!
+  topic: String
+  userId: String
+}
+
+input SendOtpInput {
+  input: String!
+  type: VerificationType!
+}
+
+type Stop {
+  instruction: String
+  items: [Item!]!
+  location: Location!
+  reciept: String
+  status: StopDeliveryStatus!
+}
+
+"""stop delivery status"""
+enum StopDeliveryStatus {
+  Arrived
+  Completed
+  Enroute
+  Pending
+}
+
+input StopInput {
+  instruction: String
+  items: [ItemInput!]!
+  location: LocationInput!
+  reciept: String
+  status: StopDeliveryStatus
+}
+
+"""stop item status"""
+enum StopItemStatus {
+  Pending
+  Purchased
+  Unavailable
+}
+
+type Subscription {
+  chatChange(userId: String!): ChatSubOutput!
+  deliveryChange: DeliverySubOutput!
+  deliveryChangeById(deliveryId: String!): Delivery!
+  offerChange: OfferSubOutput!
+  offerChangeByDelivery(deliveryId: String!): OfferSubOutput!
+  offerChangeById(offerId: String!): Offer!
+}
+
+type Transportation {
+  color: String!
+  manufactureYear: Float!
+  photoUrl: [String!]!
+  registerationNumber: String!
+  type: VehicleType!
+  weightType: WeightType!
+}
+
+input TransportationInput {
+  color: String!
+  manufactureYear: Float!
+  photoUrl: [String!]!
+  registerationNumber: String!
+  type: VehicleType!
+  weightType: WeightType!
+}
+
+input UpdateDeliveryInput {
+  dropOff: LocationInput
+  id: String!
+  packages: [PackageInput!]
+  pickUp: LocationInput
+  recipient: RecipientInput
+  status: DeliveryStatus
+  stops: [StopInput!]
+  type: DeliveryType
+}
+
+input UpdateKycInput {
+  expiryDate: String
+  id: String!
+  idNumber: String
+  issueDate: String
+  photoUrl: [String!]
+  type: IDType
+}
+
+input UpdatePartnerDetailInput {
+  availability: [AvailabilityInput!]
+  bloodGroup: BloodGroup
+  emergencyNumber: String
+  operationAreaLGA: String
+  operationAreaRegion: String
+  operationAreaState: String
+  transportation: TransportationInput
+}
+
+input UpdateUserInput {
+  dateOfBirth: String
+  email: String
+  firstName: String
+  gender: String
+  lastName: String
+  phoneNumber: String
+}
+
+type User {
+  accountTypes: [AccountType!]!
+  createdAt: DateTime!
+  dateOfBirth: DateTime
+  email: String!
+  firstName: String!
+  gender: Gender
+  id: String!
+  isActive: Boolean!
+  isEmailVerified: Boolean!
+  isPhoneVerified: Boolean!
+  lastName: String!
+  partnerAverageRating: Float
+  partnerTotalDeliveries: Float
+  phoneNumber: String
+  roles: [UserRoles!]!
+  updatedAt: DateTime!
+  userAverageRating: Float
+  userTotalDeliveries: Float
+}
+
+type UserPaginated {
+  items: [User!]
+  pageInfo: PageInfo
+}
+
+"""The Type of roles a user can have"""
+enum UserRoles {
+  Admin
+  FinanceAdmin
+  KYCAdmin
+  Partner
+  SupportAdmin
+  User
+}
+
+"""type of vehicle"""
+enum VehicleType {
+  car
+}
+
+"""verification type"""
+enum VerificationType {
+  email
+  phone
+}
+
+input VerifyOtpInput {
+  input: String!
+  otp: String!
+  type: VerificationType!
+}
+
+"""typw of vehicle weight"""
+enum WeightType {
+  Heavyweight
+  Lightweight
+  Moderateweight
+}
+

@@ -1,0 +1,36 @@
+mutation SendDeliveryChatMessage($deliveryMessageInput: DeliveryMessageInput!) {
+  sendDeliveryChatMessage(deliveryMessageInput: $deliveryMessageInput) {
+    id
+  }
+}
+
+mutation ReadChatMessage($messageId: String!) {
+  readChatMessage(messageId: $messageId) {
+    id
+  }
+}
+
+mutation CreateDm($deliveryId: String!, $participantId: String!) {
+  createDm(deliveryId: $deliveryId, participantId: $participantId) {
+    id
+    type
+    createdAt
+    updatedAt
+    delivery {
+      id
+      deliveryId
+      status
+      acceptedOffer {
+        id
+        amount
+      }
+    }
+    participants {
+      id
+      email
+      firstName
+      lastName
+      phoneNumber
+    }
+  }
+}

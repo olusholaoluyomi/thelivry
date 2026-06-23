@@ -1,0 +1,61 @@
+mutation CreateOffer($createOfferInput: CreateOfferInput!) {
+  createOffer(createOfferInput: $createOfferInput) {
+    id
+    amount
+    createdAt
+    updatedAt
+    userStatus
+    partnerStatus
+    offeredAt
+    negotiations {
+      amount
+      role
+      timestamp
+    }
+    partner {
+      id
+      email
+      firstName
+      lastName
+    }
+  }
+}
+
+mutation AcceptOfferPartner($acceptOfferPartnerId: String!) {
+  acceptOfferPartner(id: $acceptOfferPartnerId) {
+    id
+  }
+}
+mutation AcceptOfferUser($acceptOfferUserId: String!) {
+  acceptOfferUser(id: $acceptOfferUserId) {
+    id
+  }
+}
+
+mutation RejectOfferPartner($rejectOfferPartnerId: String!) {
+  rejectOfferPartner(id: $rejectOfferPartnerId) {
+    id
+  }
+}
+mutation RejectOfferUser($rejectOfferUserId: String!) {
+  rejectOfferUser(id: $rejectOfferUserId) {
+    id
+  }
+}
+
+mutation UpdateOfferPricePartner(
+  $updateOfferPricePartnerId: String!
+  $price: String!
+) {
+  updateOfferPricePartner(id: $updateOfferPricePartnerId, price: $price) {
+    id
+  }
+}
+mutation UpdateOfferPriceUser(
+  $updateOfferPriceUserId: String!
+  $price: String!
+) {
+  updateOfferPriceUser(id: $updateOfferPriceUserId, price: $price) {
+    id
+  }
+}

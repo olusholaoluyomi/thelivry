@@ -1,0 +1,13 @@
+query GetAllUserKyc {
+  getAllUserKyc {
+    id
+    createdAt
+    expiryDate
+    idNumber
+    isVerified
+    issueDate
+    photoUrl
+    type
+    updatedAt
+  }
+}

@@ -1,0 +1,45 @@
+# query GetAllOffersByDelivery($deliveryId: String!) {
+#   getAllOffersByDelivery(deliveryId: $deliveryId) {
+#     id
+#     amount
+#     createdAt
+#     updatedAt
+#     userStatus
+#     partnerStatus
+#     offeredAt
+#     negotiations {
+#       amount
+#       role
+#       timestamp
+#     }
+#     partner {
+#       id
+#       email
+#       firstName
+#       lastName
+#     }
+#   }
+# }
+
+query GetPartnerOfferByDelivery($deliveryId: String!) {
+  getPartnerOfferByDelivery(deliveryId: $deliveryId) {
+    id
+    amount
+    createdAt
+    updatedAt
+    userStatus
+    partnerStatus
+    offeredAt
+    negotiations {
+      amount
+      role
+      timestamp
+    }
+    partner {
+      id
+      email
+      firstName
+      lastName
+    }
+  }
+}

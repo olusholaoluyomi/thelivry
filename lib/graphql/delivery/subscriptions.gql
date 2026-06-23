@@ -1,0 +1,129 @@
+subscription DeliveryChange {
+  deliveryChange {
+    action
+    delivery {
+      id
+      type
+      status
+      deliveryId
+      estimatedTime
+      createdAt
+      updatedAt
+      pickUp {
+        address
+        coordinates
+      }
+      dropOff {
+        address
+        coordinates
+      }
+      recipient {
+        name
+        phoneNumber
+      }
+      packages {
+        name
+        quantity
+        recieptUrl
+        instruction
+        estimatedWeight
+        dimension
+        condition
+      }
+      stops {
+        instruction
+        items {
+          name
+          quantity
+        }
+        location {
+          address
+          coordinates
+        }
+      }
+      user {
+        id
+        firstName
+        lastName
+        email
+        phoneNumber
+      }
+    }
+  }
+}
+
+subscription DeliveryChangeById($deliveryId: String!) {
+  deliveryChangeById(deliveryId: $deliveryId) {
+    id
+    type
+    status
+    deliveryId
+    estimatedTime
+    pin
+    createdAt
+    updatedAt
+    pickUp {
+      address
+      coordinates
+    }
+    dropOff {
+      address
+      coordinates
+    }
+    recipient {
+      name
+      phoneNumber
+    }
+    packages {
+      name
+      quantity
+      recieptUrl
+      instruction
+      estimatedWeight
+      dimension
+      condition
+    }
+    stops {
+      instruction
+      items {
+        name
+        quantity
+      }
+      location {
+        address
+        coordinates
+      }
+    }
+    user {
+      id
+      firstName
+      lastName
+      email
+      phoneNumber
+    }
+    accounts {
+      accountName
+      accountNumber
+      bankName
+      externalReference
+      status
+      createdAt
+      expiresAt
+    }
+    acceptedOffer {
+      amount
+      createdAt
+      id
+      partner {
+        id
+        firstName
+        lastName
+        phoneNumber
+        email
+      }
+      partnerStatus
+      updatedAt
+      userStatus
+    }
+  }
+}

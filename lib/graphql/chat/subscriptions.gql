@@ -1,0 +1,63 @@
+subscription ChatChange($userId: String!) {
+  chatChange(userId: $userId) {
+    action
+    dm {
+      id
+      type
+      createdAt
+      updatedAt
+      delivery {
+        id
+        deliveryId
+        status
+        acceptedOffer {
+          id
+          amount
+        }
+      }
+      participants {
+        id
+        firstName
+        lastName
+        email
+        phoneNumber
+      }
+      lastMessage {
+        id
+        message
+        readIds
+        createdAt
+        updatedAt
+        attachment {
+          fileUrl
+          type
+        }
+        sender {
+          id
+          firstName
+          lastName
+          email
+          phoneNumber
+        }
+      }
+    }
+    message {
+      id
+      message
+      readIds
+      createdAt
+      updatedAt
+      attachment {
+        fileUrl
+        type
+      }
+      sender {
+        id
+        firstName
+        lastName
+        email
+        phoneNumber
+      }
+    }
+  }
+}

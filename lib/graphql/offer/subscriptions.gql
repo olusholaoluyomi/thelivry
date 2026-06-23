@@ -1,0 +1,73 @@
+subscription OfferChange {
+  offerChange {
+    action
+    offer {
+      id
+      amount
+      createdAt
+      updatedAt
+      userStatus
+      partnerStatus
+      offeredAt
+      negotiations {
+        amount
+        role
+        timestamp
+      }
+      partner {
+        id
+        email
+        firstName
+        lastName
+      }
+    }
+  }
+}
+
+subscription OfferChangeByDelivery($deliveryId: String!) {
+  offerChangeByDelivery(deliveryId: $deliveryId) {
+    action
+    offer {
+      id
+      amount
+      createdAt
+      updatedAt
+      userStatus
+      partnerStatus
+      offeredAt
+      negotiations {
+        amount
+        role
+        timestamp
+      }
+      partner {
+        id
+        email
+        firstName
+        lastName
+      }
+    }
+  }
+}
+
+subscription OfferChangeById($offerId: String!) {
+  offerChangeById(offerId: $offerId) {
+    id
+    amount
+    createdAt
+    updatedAt
+    userStatus
+    partnerStatus
+    negotiations {
+      amount
+      role
+      timestamp
+    }
+    partner {
+      id
+      email
+      firstName
+      lastName
+    }
+  }
+}

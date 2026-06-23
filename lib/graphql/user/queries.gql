@@ -1,0 +1,27 @@
+query GetPartnerDetails {
+  getPartnerDetails {
+    id
+    availability {
+      day
+      time {
+        from
+        to
+      }
+    }
+    bloodGroup
+    emergencyNumber
+    operationAreaLGA
+    operationAreaRegion
+    operationAreaState
+    transportation {
+      color
+      manufactureYear
+      photoUrl
+      registerationNumber
+      type
+      weightType
+    }
+    createdAt
+    updatedAt
+  }
+}

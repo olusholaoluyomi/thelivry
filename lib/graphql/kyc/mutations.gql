@@ -1,0 +1,11 @@
+mutation CreateKyc($createKycInput: CreateKycInput!) {
+  createKyc(createKycInput: $createKycInput) {
+    id
+  }
+}
+
+mutation UpdateKyc($updateKycInput: UpdateKycInput!) {
+  updateKyc(updateKycInput: $updateKycInput) {
+    id
+  }
+}

@@ -1,0 +1,18 @@
+query GetMe {
+  getMe {
+    id
+    accountTypes
+    email
+    firstName
+    isEmailVerified
+    isPhoneVerified
+    isActive
+    lastName
+    phoneNumber
+    roles
+    dateOfBirth
+    gender
+    createdAt
+    updatedAt
+  }
+}

@@ -1,0 +1,63 @@
+query GetMessageByDm($dmId: String!) {
+  getMessageByDm(dmId: $dmId) {
+    id
+    message
+    readIds
+    createdAt
+    updatedAt
+    attachment {
+      fileUrl
+      type
+    }
+    sender {
+      id
+      email
+      firstName
+      lastName
+      phoneNumber
+    }
+  }
+}
+
+query GetUserDeliveryDms {
+  getUserDeliveryDms {
+    id
+    type
+    createdAt
+    updatedAt
+    delivery {
+      id
+      deliveryId
+      status
+      acceptedOffer {
+        id
+        amount
+      }
+    }
+    participants {
+      id
+      email
+      firstName
+      lastName
+      phoneNumber
+    }
+    lastMessage {
+      id
+      message
+      readIds
+      createdAt
+      updatedAt
+      attachment {
+        fileUrl
+        type
+      }
+      sender {
+        id
+        email
+        firstName
+        lastName
+        phoneNumber
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+name: thelivry_mobile_app
+description: "A new Flutter project."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  graphql_flutter: ^5.2.1
+  flutter_hooks: ^0.21.3+1
+  flutter_svg: ^2.2.1
+  flutter_riverpod: ^3.0.3
+  shared_preferences: ^2.5.3
+  iconsax_flutter: ^1.0.1
+  google_sign_in: ^7.2.0
+  hugeicons: ^1.1.1
+  intl: ^0.20.2
+  url_launcher: ^6.3.2
+  mapbox_maps_flutter: ^2.11.0
+  geolocator: ^14.0.2
+  percent_indicator: ^4.2.5
+  flutter_slidable: ^4.0.3
+  http: ^1.5.0
+  local_auth: ^3.0.0
+  sqflite: ^2.4.2
+  path: ^1.9.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  graphql_codegen: ^3.0.0
+  build_runner: ^2.9.0
+  flutter_launcher_icons: ^0.14.4
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/icon-32.png
+    - assets/icons/icon-64.png
+    - assets/icons/icon-144.png
+    - assets/icons/icon-192.png
+    - assets/icons/icon-256.png
+    - assets/icons/icon-384.png
+    - assets/icons/icon-512.png
+    - assets/images/getting-started.png
+    - assets/images/google.svg
+    - assets/images/apple.svg
+    - assets/images/loc-pin.svg
+    - assets/images/account-locked.png
+    - assets/images/email-success.png
+    - assets/images/phone-success.png
+    - assets/images/pw-reset-success.png
+    - assets/images/hp-ind.svg
+    - assets/images/hp-drd.svg
+    - assets/images/ems.svg
+    - assets/images/d-box.svg
+    - assets/images/dh-arrow.svg
+    - assets/images/dh-truck.svg
+    - assets/images/del-img.png
+    - assets/images/st-kyc-img.png
+    - assets/images/orange-box.svg
+    - assets/images/9-5.png
+    - assets/images/Male-Memojis.png
+    - assets/images/Frame-19671.png
+    - assets/images/Frame-427319755.png
+    - assets/images/avi.png
+    - assets/images/icon-android-1024.png
+    - assets/images/Frame-121075645.png
+    - assets/images/Frame_x.png
+    - assets/images/Frame_smiley.png
+    - assets/images/215.png
+    - assets/images/cancel-order.png
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: fonts/Inter/Inter-Regular.ttf
+          weight: 400
+        - asset: fonts/Inter/Inter-Medium.ttf
+          weight: 500
+        - asset: fonts/Inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: fonts/Inter/Inter-Bold.ttf
+          weight: 700
+        - asset: fonts/Inter/Inter-ExtraBold.ttf
+          weight: 800
+        # - asset: fonts/Inter/Inter-Italic.ttf
+        #   weight: 400
+        #   style: italic
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/icon-ios-1024.png"
+  image_path_android: "assets/images/icon-android-1024.png"

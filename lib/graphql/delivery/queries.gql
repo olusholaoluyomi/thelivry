@@ -1,0 +1,206 @@
+query GetAllDeliveries(
+  $filterDeliveryInput: FilterDeliveryInput
+  $limit: Int
+  $page: Int
+) {
+  getAllDeliveries(
+    filterDeliveryInput: $filterDeliveryInput
+    limit: $limit
+    page: $page
+  ) {
+    items {
+      id
+      type
+      status
+      deliveryId
+      estimatedTime
+      createdAt
+      updatedAt
+      pickUp {
+        address
+        coordinates
+      }
+      dropOff {
+        address
+        coordinates
+      }
+      recipient {
+        name
+        phoneNumber
+      }
+      packages {
+        name
+        quantity
+        recieptUrl
+        instruction
+        estimatedWeight
+        dimension
+        condition
+      }
+      stops {
+        instruction
+        items {
+          name
+          quantity
+        }
+        location {
+          address
+          coordinates
+        }
+      }
+      user {
+        id
+        firstName
+        lastName
+        email
+        phoneNumber
+      }
+    }
+    pageInfo {
+      currentPage
+      itemCount
+      itemsPerPage
+      totalItems
+      totalPages
+    }
+  }
+}
+
+query GetAllUserDeliveries(
+  $filterDeliveryInput: FilterDeliveryInput
+  $limit: Int
+  $page: Int
+) {
+  getAllUserDeliveries(
+    filterDeliveryInput: $filterDeliveryInput
+    limit: $limit
+    page: $page
+  ) {
+    items {
+      id
+      type
+      status
+      deliveryId
+      estimatedTime
+      createdAt
+      updatedAt
+    }
+    pageInfo {
+      currentPage
+      itemCount
+      itemsPerPage
+      totalItems
+      totalPages
+    }
+  }
+}
+
+query GetAllPartnerDeliveries(
+  $filterDeliveryInput: FilterDeliveryInput
+  $limit: Int
+  $page: Int
+) {
+  getAllPartnerDeliveries(
+    filterDeliveryInput: $filterDeliveryInput
+    limit: $limit
+    page: $page
+  ) {
+    items {
+      id
+      type
+      status
+      deliveryId
+      estimatedTime
+      createdAt
+      updatedAt
+    }
+    pageInfo {
+      currentPage
+      itemCount
+      itemsPerPage
+      totalItems
+      totalPages
+    }
+  }
+}
+
+query GetDelivery($getDeliveryId: String!) {
+  getDelivery(id: $getDeliveryId) {
+    id
+    type
+    status
+    deliveryId
+    estimatedTime
+    pin
+    createdAt
+    updatedAt
+    pickUp {
+      address
+      coordinates
+    }
+    dropOff {
+      address
+      coordinates
+    }
+    recipient {
+      name
+      phoneNumber
+    }
+    packages {
+      name
+      quantity
+      recieptUrl
+      instruction
+      estimatedWeight
+      dimension
+      condition
+    }
+    stops {
+      instruction
+      items {
+        name
+        quantity
+      }
+      location {
+        address
+        coordinates
+      }
+    }
+    user {
+      id
+      firstName
+      lastName
+      email
+      phoneNumber
+    }
+    accounts {
+      accountName
+      accountNumber
+      bankName
+      externalReference
+      status
+      createdAt
+      expiresAt
+    }
+    acceptedOffer {
+      amount
+      createdAt
+      id
+      partner {
+        id
+        firstName
+        lastName
+        phoneNumber
+        email
+      }
+      partnerStatus
+      updatedAt
+      userStatus
+    }
+  }
+}
+
+# dont forget to remove
+query PaymentTest($accountNumber: String!, $amount: String!) {
+  paymentTest(accountNumber: $accountNumber, amount: $amount)
+}

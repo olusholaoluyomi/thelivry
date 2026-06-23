@@ -1,0 +1,9 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="20" height="20" rx="10" fill="#008000"/>
+<circle cx="12.5" cy="13" r="1" stroke="white" stroke-width="0.8"/>
+<circle cx="7.5" cy="13" r="1" stroke="white" stroke-width="0.8"/>
+<path d="M6.5 12.9862C5.95164 12.9589 5.60955 12.8773 5.36612 12.6339C5.12268 12.3904 5.04111 12.0484 5.01378 11.5M8.5 13H11.5M13.5 12.9862C14.0484 12.9589 14.3904 12.8773 14.6339 12.6339C15 12.2678 15 11.6785 15 10.5V9.5H12.65C12.2777 9.5 12.0916 9.5 11.941 9.45106C11.6365 9.35214 11.3979 9.11346 11.2989 8.80902C11.25 8.65838 11.25 8.47226 11.25 8.1C11.25 7.54162 11.25 7.26242 11.1766 7.03647C11.0282 6.57982 10.6702 6.22179 10.2135 6.07342C9.98758 6 9.70838 6 9.15 6H5" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 8H8" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 9.5H7" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.25 7H12.1606C12.8883 7 13.2521 7 13.5482 7.17685C13.8443 7.35371 14.0168 7.67406 14.3618 8.31475L15 9.5" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
